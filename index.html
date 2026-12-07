@@ -263,17 +263,21 @@
   </div>
 </section>
 <!-- ===================== CLIENTS ===================== -->
-<section class="section-tight client-section bg-white">
+<section class="client-section client-marquee-section bg-white" aria-labelledby="client-section-title">
   <div class="container">
-    <div class="section-head center reveal">
-      <span class="eyebrow">Our Clients</span>
-      <h2>Trusted by leading businesses</h2>
-    </div>
-    <div class="client-logo-track reveal" data-client-carousel="static" aria-label="Selected clients">
-      <div class="client-logo-card"><img src="assets/images/K2-crane-logo.jpeg" alt="K2 Liftings" loading="lazy"></div>
-      <div class="client-logo-card"><img src="assets/images/client-steril-gene.jpeg" alt="Steril-Gene" loading="lazy"></div>
-      <div class="client-logo-card"><img src="assets/images/client-sunberg.jpeg" alt="Sunberg Lifesciences" loading="lazy"></div>
-   
+    <div class="client-marquee-layout reveal">
+      <h2 class="client-section__title" id="client-section-title">Trusted on sites for</h2>
+      <div class="client-marquee" role="region" aria-label="Selected client logos">
+        <div class="client-marquee__viewport" tabindex="0">
+          <div class="client-marquee__track">
+            <ul class="client-marquee__group">
+              <li><img src="assets/images/K2-crane-logo.jpeg" alt="K2 Liftings" loading="lazy"></li>
+              <li><img src="assets/images/client-steril-gene.jpeg" alt="Steril-Gene" loading="lazy"></li>
+              <li><img src="assets/images/client-sunberg.jpeg" alt="Sunberg Lifesciences" loading="lazy"></li>
+            </ul>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -375,4 +379,3 @@
 <script type="module" src="js/epc3d.js?v=6"></script>
 </body>
 </html>
-

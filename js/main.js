@@ -190,6 +190,19 @@
       }
     });
 
+    /* ---------- homepage client logo marquee ---------- */
+    document.querySelectorAll(".client-marquee").forEach(function(marquee){
+      var track = marquee.querySelector(".client-marquee__track");
+      var logos = marquee.querySelector(".client-marquee__group");
+      if(!track || !logos) return;
+      if(logos.children.length <= 3) return;
+
+      var duplicate = logos.cloneNode(true);
+      duplicate.setAttribute("aria-hidden", "true");
+      track.appendChild(duplicate);
+      marquee.classList.add("is-animated");
+    });
+
     /* ---------- contact form ---------- */
     var form = document.querySelector("#contact-form");
     if(form){
