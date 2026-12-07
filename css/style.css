@@ -569,31 +569,26 @@ p,li{text-wrap:pretty}
    PROJECT / CASE STUDY CARDS
 ========================================================= */
 .project-card{
-  display:grid; grid-template-columns:1.1fr 1fr; gap:0; background:#fff; border:1px solid var(--line-light);
+  display:flex; flex-direction:column; min-width:0; height:100%; background:#fff; border:1px solid var(--line-light);
   border-radius:var(--radius-lg); overflow:hidden;
 }
-.project-card__media{position:relative; min-height:320px; background:var(--tint)}
+.projects-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px}
+.project-card__media{position:relative; aspect-ratio:16/9; background:var(--tint)}
 .project-card__media img{width:100%; height:100%; object-fit:cover; position:absolute; inset:0}
-.project-card__body{padding:40px}
+.project-card__body{padding:28px; flex:1}
 .project-card__status{
   display:inline-flex; align-items:center; gap:8px; padding:6px 14px; border-radius:var(--radius-pill);
   font-size:.74rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; margin-bottom:16px;
 }
 .status-complete{background:rgba(23,154,139,.1); color:var(--teal-600)}
 .status-progress{background:rgba(200,144,47,.12); color:var(--gold-600)}
-.project-card__body h3{font-size:1.5rem}
+.project-card__body h3{font-size:1.35rem}
 .project-card__body .loc{margin-top:6px; color:var(--tx-3); font-size:.88rem}
-.project-meta{margin-top:22px; display:grid; grid-template-columns:1fr 1fr; gap:18px}
+.project-meta{margin-top:22px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px}
 .project-meta div b{display:block; font-size:.72rem; text-transform:uppercase; letter-spacing:.08em; color:var(--tx-3); font-weight:700; margin-bottom:6px}
 .project-meta div span{font-size:.94rem; color:var(--tx-1); font-weight:500; line-height:1.5}
-.project-card.is-reversed{grid-template-columns:1fr 1.1fr}
-.project-card.is-reversed .project-card__body{order:2}
-.project-card.is-reversed .project-card__media{order:1}
-@media (max-width:860px){
-  .project-card, .project-card.is-reversed{grid-template-columns:1fr}
-  .project-card__media{min-height:240px}
-  .project-card.is-reversed .project-card__body, .project-card.is-reversed .project-card__media{order:0}
-  .project-card__body{padding:28px}
+@media (max-width:760px){
+  .projects-grid{grid-template-columns:1fr}
 }
 
 /* =========================================================
@@ -651,7 +646,7 @@ p,li{text-wrap:pretty}
 }
 .client-marquee__viewport::-webkit-scrollbar{display:none}
 .client-marquee__track{display:flex;width:max-content}
-.client-marquee__group{display:flex;flex:0 0 auto;align-items:center;padding:20px 64px;margin:0}
+.client-marquee__group{display:flex;flex:0 0 auto;align-items:center;padding:8px 64px;margin:0}
 .client-marquee:not(.is-animated) .client-marquee__track,
 .client-marquee:not(.is-animated) .client-marquee__group{width:100%}
 .client-marquee:not(.is-animated) .client-marquee__group{justify-content:space-around}
@@ -661,7 +656,7 @@ p,li{text-wrap:pretty}
 .client-marquee__group img{
   display:block;
   width:auto;
-  height:40px;
+  height:70px;
   max-width:none;
   object-fit:contain;
   filter:grayscale(1);
